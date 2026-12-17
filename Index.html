@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+<title>Ne csak a pénzért dolgozz | Befektetés – Milion</title>
+<meta name="description" content="Pénzügyi függetlenség és tudatos vagyonépítés. Számold ki a Relatív Függetlenségi Arányodat (RFA), ismerd meg a befektetések három területét, és jelentkezz az Invesztor Kártya Tréningre.">
+<link href="https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #4cac69; --green-mid: #3a9558; --green-dark: #2d7a45;
+    --blue: #1d9faa; --purple: #968bd9;
+    --slate: #324354; --slate-soft: #3e5268; --slate-lt: #4e6478;
+    --gray: #6B7B8D; --gray-lt: #A8B4BE;
+    --offwhite: #eef0f0; --card: #f6f7f7; --white: #ffffff;
+    --text: #324354; --muted: #4e6478;
+    --border: rgba(46,64,83,0.10);
+    --gold: #C9A14A;
+    --sun: #D4A832; --sun-lt: #F0C84A; --sun-pale: rgba(212,168,50,0.12); --sun-border: rgba(212,168,50,0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100% !important; max-width: 100% !important;
+    overflow-x: hidden !important; overflow-y: auto;
+    margin: 0 !important; padding: 0 !important;
+    scroll-behavior: smooth;
+  }
+  body { background: #fff; color: var(--text); font-family: 'Open Sans', sans-serif; font-size: 16px; line-height: 1.7; font-weight: 400; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* full-bleed sávok (GHL oszlopból is kitörnek) */
+  .band { width: 100vw; margin-left: calc(-50vw + 50%); }
+  .c { max-width: 1100px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  [id] { scroll-margin-top: 84px; }
+
+  /* gombok */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #fff; font-weight: 700; font-size: .86rem; letter-spacing: .05em; text-transform: uppercase; padding: 16px 30px; border-radius: 6px; text-decoration: none; border: 2px solid var(--green); cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; font-family: inherit; }
+  .btn:hover { background: var(--green-mid); border-color: var(--green-mid); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(76,172,105,.28); }
+  .btn-ghost { background: transparent; color: var(--green-mid); }
+  .btn-ghost:hover { background: var(--green); color: #fff; }
+  .btn-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+  .btn-light:hover { background: rgba(255,255,255,.1); border-color: #fff; box-shadow: none; }
+  .btn svg { width: 16px; height: 16px; }
+
+  h2 { font-family: 'Glegoo', serif; font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.2; color: var(--text); }
+  h2 em { font-style: italic; color: var(--green-mid); }
+  .kicker { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 700; color: var(--green-mid); margin-bottom: 12px; }
+  .lead { margin-top: 12px; color: var(--muted); max-width: 60ch; }
+  .sec { padding: 88px 0; }
+  .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+  .sec-head .lead { margin-left: auto; margin-right: auto; }
+  .arrow { color: var(--green-mid); font-weight: 700; }
+
+  /* HEADER */
+  .hdr { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--border); }
+  .hdr-in { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { height: 46px; width: auto; }
+  .brand b { display: block; font-family: 'Glegoo', serif; font-size: 1.02rem; color: var(--slate); line-height: 1.2; }
+  .brand span { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); font-weight: 600; }
+  .hdr-nav { display: flex; align-items: center; gap: 22px; }
+  .hdr-nav a:not(.btn) { font-size: .82rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .hdr-nav a:not(.btn):hover { color: var(--green-mid); }
+  .hdr .btn { padding: 11px 20px; font-size: .74rem; }
+
+  /* HERO */
+  .hero { background: var(--slate); color: #fff; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; width: 760px; height: 760px; border-radius: 50%; right: -220px; top: -160px; background: radial-gradient(circle, rgba(76,172,105,.16) 0%, transparent 65%); pointer-events: none; }
+  .hero-in { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; padding-top: 76px; padding-bottom: 84px; }
+  .hero .kicker { color: var(--green); }
+  .hero h1 { font-family: 'Glegoo', serif; font-weight: 400; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.15; margin-bottom: 18px; }
+  .hero h1 em { font-style: italic; color: var(--green); display: block; }
+  .hero p.sub { font-size: 1.08rem; color: rgba(255,255,255,.85); max-width: 52ch; margin-bottom: 28px; }
+  .hero p.sub .arrow { color: var(--green); }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .hero-trust { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); font-size: .88rem; color: rgba(255,255,255,.8); }
+  .hero-trust span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-trust .ck { width: 18px; height: 18px; border-radius: 50%; background: var(--green); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hero-trust .ck svg { width: 10px; height: 10px; }
+  .hero-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 30px 28px; text-align: center; max-width: 380px; justify-self: center; width: 100%; }
+  .hero-card svg.ring { width: 170px; height: 170px; display: block; margin: 0 auto 6px; }
+  .hero-card .hc-label { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); font-weight: 700; }
+  .hero-card .hc-formula { font-family: 'Glegoo', serif; font-size: 1.05rem; line-height: 1.45; margin: 12px 0 10px; }
+  .hero-card .hc-formula em { font-style: normal; color: var(--green); }
+  .hero-card .hc-q { font-size: .9rem; color: rgba(255,255,255,.75); font-style: italic; }
+
+  /* FÜGGETLENSÉG */
+  .indep-in { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .indep-in p { color: var(--muted); margin-top: 14px; }
+  .contrast { display: flex; flex-direction: column; gap: 14px; }
+  .contrast-row { border-radius: 12px; padding: 20px 22px; border: 1px solid var(--border); background: var(--card); }
+  .contrast-row b { display: block; font-family: 'Glegoo', serif; font-size: 1.1rem; margin-bottom: 4px; }
+  .contrast-row span { font-size: .93rem; color: var(--muted); }
+  .contrast-row.on { background: rgba(76,172,105,.07); border-color: rgba(76,172,105,.35); }
+  .contrast-row.on b { color: var(--green-dark); }
+  .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 44px; }
+  .stage { border-top: 4px solid; padding-top: 10px; }
+  .stage b { display: block; font-size: .92rem; }
+  .stage span { font-size: .78rem; color: var(--gray); }
+
+  /* RFA SZEKCIÓ */
+  .rfa-sec { background: var(--offwhite); }
+  #rfa-app { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 24px 64px rgba(50,67,84,0.08); padding: 40px 56px 56px; font-weight: 300; line-height: 1.5; }
+  .rfa-legal { max-width: 760px; margin: 16px auto 0; text-align: center; font-size: .78rem; color: var(--gray); }
+  #rfa-app .rfa-next { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  #rfa-app .rfa-next .btn { width: 100%; }
+  #rfa-app .edu-opt { margin-top: -8px; }
+    /* ── Progress ── */
+    #rfa-app .progress-track {
+      height: 2px; background: var(--offwhite);
+      margin-bottom: 40px; overflow: hidden;
+    }
+    #rfa-app .progress-fill {
+      height: 100%; background: var(--green);
+      transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ── Screen animation ── */
+    #rfa-app .screen { animation: screenIn 0.3s ease; }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ── Welcome ── */
+    #rfa-app .welcome-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 5px 12px;
+      background: var(--sun-pale); border: 1px solid var(--sun-border);
+      border-radius: 2px; color: var(--sun); margin-bottom: 20px;
+    }
+    #rfa-app .welcome-tag::before {
+      content: ''; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--sun); flex-shrink: 0;
+    }
+    #rfa-app .welcome-h1 {
+      font-family: 'Glegoo', serif;
+      font-size: clamp(26px, 5vw, 40px); font-weight: 400;
+      line-height: 1.2; color: var(--slate); margin-bottom: 16px;
+    }
+    #rfa-app .welcome-h1 em { font-style: italic; color: var(--green-mid); }
+    #rfa-app .welcome-sub {
+      font-size: 13px; font-weight: 400; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gray);
+      margin-bottom: 20px; margin-top: -10px;
+    }
+    #rfa-app .welcome-intro {
+      font-size: 15px; font-weight: 300;
+      color: var(--muted); line-height: 1.8;
+      margin-bottom: 24px; max-width: 540px;
+    }
+
+    /* ── Formula card ── */
+    #rfa-app .formula-card {
+      background: var(--offwhite); border: 1px solid var(--border);
+      border-radius: 6px; padding: 18px 22px; margin-bottom: 20px;
+    }
+    #rfa-app .formula-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gray); margin-bottom: 10px;
+    }
+    #rfa-app .formula-main {
+      font-family: 'Glegoo', serif;
+      font-size: 17px; color: var(--slate);
+      text-align: center; margin-bottom: 8px; line-height: 1.4;
+    }
+    #rfa-app .formula-main em { color: var(--green-mid); font-style: normal; }
+    #rfa-app .formula-eg {
+      font-size: 12px; color: var(--gray);
+      text-align: center; line-height: 1.6;
+    }
+
+    /* ── What you get grid ── */
+    #rfa-app .what-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-bottom: 24px;
+    }
+    #rfa-app .what-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--offwhite); border: 1px solid var(--border);
+      border-radius: 4px; padding: 12px 14px;
+    }
+    #rfa-app .what-icon { font-size: 20px; line-height: 1; flex-shrink: 0; }
+    #rfa-app .what-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    #rfa-app .what-text strong { display: block; color: var(--slate); font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+
+    /* ── Scale hint ── */
+    #rfa-app .scale-hint-box {
+      background: var(--sun-pale); border: 1px solid var(--sun-border);
+      border-radius: 4px; padding: 12px 16px; margin-bottom: 24px;
+    }
+    #rfa-app .shb-label {
+      display: block; font-size: 11px; font-weight: 700;
+      color: var(--sun); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    #rfa-app .shb-scale {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--muted); gap: 8px;
+    }
+
+    /* ── Buttons ── */
+    #rfa-app .btn-primary {
+      width: 100%; padding: 16px;
+      background: var(--green); color: white;
+      border: none; border-radius: 4px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s, transform 0.1s;
+    }
+    #rfa-app .btn-primary:hover { background: var(--green-mid); }
+    #rfa-app .btn-primary:active { transform: scale(0.99); }
+    #rfa-app .welcome-note { font-size: 11px; color: var(--gray-lt); text-align: center; margin-top: 12px; }
+
+    /* ── Nav ── */
+    #rfa-app .nav-row { display: flex; gap: 10px; margin-top: 20px; }
+    #rfa-app .btn-back {
+      padding: 13px 20px; background: transparent;
+      border: 1px solid var(--border); border-radius: 4px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: var(--gray); cursor: pointer; flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    #rfa-app .btn-back:hover { border-color: var(--slate-lt); color: var(--slate); }
+    #rfa-app .btn-next {
+      flex: 1; padding: 13px; background: var(--green); color: white;
+      border: none; border-radius: 4px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s;
+    }
+    #rfa-app .btn-next:disabled { opacity: 0.3; cursor: not-allowed; }
+    #rfa-app .btn-next:not(:disabled):hover { background: var(--green-mid); }
+
+    /* ── Contact screen ── */
+    #rfa-app .demo-title {
+      font-family: 'Glegoo', serif;
+      font-size: clamp(20px, 4vw, 28px); font-weight: 400;
+      color: var(--slate); margin-bottom: 8px;
+    }
+    #rfa-app .demo-intro {
+      font-size: 14px; font-weight: 300; color: var(--muted);
+      line-height: 1.7; margin-bottom: 24px;
+    }
+    #rfa-app .consult-callout {
+      background: rgba(76,172,105,0.08); border: 1px solid rgba(76,172,105,0.3);
+      border-radius: 6px; padding: 12px 16px; margin-bottom: 18px;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    #rfa-app .consult-callout-icon { font-size: 20px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+    #rfa-app .consult-callout-text { font-size: 12px; color: var(--slate); line-height: 1.6; }
+    #rfa-app .consult-callout-text strong { color: var(--green-mid); }
+    #rfa-app .form-field-light {
+      width: 100%; padding: 12px 16px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 3px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px; color: var(--text);
+      margin-bottom: 10px;
+      transition: border-color 0.2s; outline: none;
+    }
+    #rfa-app .form-field-light::placeholder { color: var(--gray-lt); }
+    #rfa-app .form-field-light:focus { border-color: var(--green); }
+    #rfa-app .name-row { display: flex; gap: 10px; }
+    #rfa-app .name-row .form-field-light { flex: 1; }
+    #rfa-app .consent-row-light {
+      display: flex; align-items: flex-start;
+      gap: 10px; margin-bottom: 20px;
+    }
+    #rfa-app .consent-row-light input[type="checkbox"] {
+      margin-top: 3px; flex-shrink: 0;
+      accent-color: var(--green);
+      width: 15px; height: 15px; cursor: pointer;
+    }
+    #rfa-app .consent-text-light {
+      font-size: 11px; font-weight: 300;
+      color: var(--gray); line-height: 1.65;
+    }
+    #rfa-app .consent-text-light a { color: var(--slate-lt); }
+
+    /* ── RFA Input screen ── */
+    #rfa-app .rfa-section-title {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gray);
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 7px;
+    }
+    #rfa-app .rfa-section-title-dot {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    }
+    #rfa-app .rfa-input-group { margin-bottom: 22px; }
+    #rfa-app .rfa-input-row { margin-bottom: 12px; }
+    #rfa-app .rfa-input-label {
+      font-size: 12px; font-weight: 600; color: var(--slate-lt);
+      letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 5px; display: block;
+    }
+    #rfa-app .rfa-input-wrap {
+      display: flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 3px;
+      background: var(--white); overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    #rfa-app .rfa-input-wrap:focus-within { border-color: var(--green); }
+    #rfa-app .rfa-input-wrap input {
+      flex: 1; padding: 11px 13px;
+      border: none; outline: none;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px; color: var(--text);
+      background: transparent;
+    }
+    #rfa-app .rfa-input-suffix {
+      padding: 0 14px 0 4px;
+      font-size: 13px; font-weight: 600; color: var(--gray-lt);
+      white-space: nowrap;
+    }
+    #rfa-app .rfa-hint { font-size: 11px; color: var(--gray-lt); margin-top: 4px; line-height: 1.5; }
+    #rfa-app .rfa-label-sub { text-transform: none; font-weight: 300; color: var(--gray-lt); letter-spacing: 0; }
+
+    /* ── RFA live preview ── */
+    #rfa-app .rfa-live {
+      background: var(--slate); border-radius: 4px;
+      padding: 18px 22px; margin: 20px 0;
+      display: flex; align-items: center; gap: 20px;
+    }
+    #rfa-app .rfa-live-ring svg { width: 70px; height: 70px; display: block; flex-shrink: 0; }
+    #rfa-app .rfa-live-info { flex: 1; }
+    #rfa-app .rfa-live-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.4);
+      margin-bottom: 2px;
+    }
+    #rfa-app .rfa-live-pct {
+      font-family: 'Glegoo', serif;
+      font-size: 30px; font-weight: 700; color: white; line-height: 1;
+    }
+    #rfa-app .rfa-live-name { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 3px; }
+    #rfa-app .rfa-live-breakdown { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 5px; }
+
+    /* ── Safety options ── */
+    #rfa-app .safety-options { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    #rfa-app .safety-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border); border-radius: 3px;
+      background: var(--offwhite);
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px; font-weight: 600; color: var(--gray);
+      cursor: pointer; transition: all 0.15s;
+    }
+    #rfa-app .safety-btn:hover { border-color: var(--green); color: var(--green); background: rgba(76,172,105,0.06); }
+    #rfa-app .safety-btn.selected { background: var(--green); border-color: var(--green); color: white; }
+
+    /* ── Question screens ── */
+    #rfa-app .q-section-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: white;
+      padding: 3px 10px; border-radius: 2px; margin-bottom: 14px;
+    }
+    #rfa-app .q-counter {
+      font-size: 12px; font-weight: 600; color: var(--gray);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    #rfa-app .section-intro-card {
+      padding: 28px 24px; border: 1px solid var(--border);
+      border-radius: 4px; margin-bottom: 20px; text-align: center;
+    }
+    #rfa-app .section-intro-icon { font-size: 38px; margin-bottom: 10px; line-height: 1; }
+    #rfa-app .section-intro-title {
+      font-family: 'Glegoo', serif;
+      font-size: 22px; font-weight: 400;
+      color: var(--slate); margin-bottom: 8px;
+    }
+    #rfa-app .section-intro-body {
+      font-size: 14px; font-weight: 300; color: var(--muted);
+      line-height: 1.7; max-width: 440px; margin: 0 auto;
+    }
+    #rfa-app .question-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 4px; padding: 22px 22px 18px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #rfa-app .question-card.answered {
+      border-color: rgba(76,172,105,0.3);
+      box-shadow: 0 2px 8px rgba(76,172,105,0.06);
+    }
+    #rfa-app .q-text {
+      font-size: 15px; font-weight: 400;
+      color: var(--slate); line-height: 1.65; margin-bottom: 18px;
+      min-height: calc(15px * 1.65 * 2);
+    }
+    #rfa-app .scale-row { display: flex; gap: 4px; }
+    #rfa-app .scale-btn {
+      flex: 1; padding: 8px 2px;
+      background: var(--offwhite); border: 1px solid var(--border);
+      border-radius: 3px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px; font-weight: 600; color: var(--gray);
+      cursor: pointer; transition: all 0.15s; text-align: center;
+    }
+    #rfa-app .scale-btn:hover { border-color: var(--green); color: var(--green); background: rgba(76,172,105,0.06); }
+    #rfa-app .scale-btn.selected { background: var(--green); border-color: var(--green); color: white; }
+    #rfa-app .scale-labels {
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--gray-lt);
+      margin-top: 6px; padding: 0 2px;
+    }
+
+    /* ── Results ── */
+    #rfa-app .result-top { text-align: center; padding: 8px 0 20px; }
+    #rfa-app .score-ring-wrap {
+      width: 160px; height: 160px;
+      margin: 0 auto 14px; position: relative;
+    }
+    #rfa-app .score-ring-wrap svg { width: 160px; height: 160px; }
+    #rfa-app .score-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    #rfa-app .score-pct {
+      font-family: 'Glegoo', serif;
+      font-size: 38px; font-weight: 700;
+      color: var(--slate); line-height: 1;
+    }
+    #rfa-app .score-sub-label { font-size: 12px; color: var(--gray); margin-top: 3px; letter-spacing: 0.08em; }
+    #rfa-app .rfa-profile-icon { font-size: 32px; margin-bottom: 6px; line-height: 1; }
+    #rfa-app .rfa-profile-name {
+      font-family: 'Glegoo', serif;
+      font-size: 26px; font-weight: 400;
+      color: var(--slate); margin-bottom: 8px;
+    }
+    #rfa-app .rfa-profile-badge {
+      display: inline-block;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: white; padding: 4px 12px;
+      border-radius: 2px; margin-bottom: 14px;
+    }
+    #rfa-app .rfa-profile-desc {
+      font-size: 14px; font-weight: 300;
+      color: var(--muted); line-height: 1.75;
+      max-width: 480px; margin: 0 auto;
+    }
+
+    /* ── RFA breakdown table ── */
+    #rfa-app .rfa-breakdown {
+      background: var(--offwhite); border: 1px solid var(--border);
+      border-radius: 4px; padding: 16px 18px; margin: 20px 0;
+    }
+    #rfa-app .rfa-breakdown-title {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gray); margin-bottom: 12px;
+    }
+    #rfa-app .rfa-bd-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; padding: 5px 0; color: var(--muted);
+    }
+    #rfa-app .rfa-bd-row.total {
+      border-top: 1px solid var(--border);
+      margin-top: 6px; padding-top: 10px;
+      font-weight: 700; color: var(--slate);
+    }
+    #rfa-app .rfa-bd-row .rbd-val { font-weight: 600; color: var(--slate); }
+    #rfa-app .rfa-bd-row.total .rbd-val { color: var(--green-mid); font-size: 15px; }
+    #rfa-app .rfa-bd-row .rbd-sub { font-size: 11px; color: var(--gray-lt); font-weight: 300; }
+
+    /* ── Safety badge ── */
+    #rfa-app .safety-result-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; border-radius: 4px;
+      border: 1px solid var(--border); margin-bottom: 10px;
+    }
+    #rfa-app .sr-icon { font-size: 22px; flex-shrink: 0; }
+    #rfa-app .sr-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    #rfa-app .sr-val { font-size: 13px; font-weight: 600; color: var(--slate); margin-top: 1px; }
+    #rfa-app .sr-note { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 300; }
+
+    /* ── Metric cards ── */
+    #rfa-app .metric-cards { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 16px; }
+    #rfa-app .metric-card {
+      background: var(--offwhite); border: 1px solid var(--border);
+      border-radius: 4px; padding: 14px 18px;
+    }
+    #rfa-app .mc-top {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 8px;
+    }
+    #rfa-app .mc-name {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 600; color: var(--slate);
+    }
+    #rfa-app .mc-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    #rfa-app .mc-score-val { font-size: 11px; color: var(--gray); }
+    #rfa-app .mc-bar-track { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    #rfa-app .mc-bar-fill {
+      height: 100%; border-radius: 2px; width: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1) 0.5s;
+    }
+    #rfa-app .mc-level {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-top: 7px;
+    }
+
+    /* ── Insight card ── */
+    #rfa-app .insight-card {
+      background: var(--sun-pale); border: 1px solid var(--sun-border);
+      border-radius: 4px; padding: 16px 20px; margin-bottom: 16px;
+    }
+    #rfa-app .insight-head {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--sun); margin-bottom: 7px;
+    }
+    #rfa-app .insight-body {
+      font-size: 14px; color: var(--slate); line-height: 1.65; font-weight: 300;
+    }
+
+    /* ── CTA card ── */
+    #rfa-app .lead-card {
+      background: var(--slate); border-radius: 4px;
+      padding: 28px; margin-top: 8px;
+    }
+    #rfa-app .lead-card h3 {
+      font-family: 'Glegoo', serif;
+      font-size: 20px; font-weight: 400;
+      color: white; margin-bottom: 8px;
+    }
+    #rfa-app .lead-card h3 em { font-style: italic; color: var(--sun-lt); }
+    #rfa-app .lead-card p {
+      font-size: 13px; font-weight: 300;
+      color: var(--gray-lt); line-height: 1.7; margin-bottom: 18px;
+    }
+    #rfa-app .btn-cta {
+      width: 100%; padding: 15px;
+      background: var(--green); color: white;
+      border: none; border-radius: 4px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s;
+    }
+    #rfa-app .btn-cta:hover { background: var(--green-mid); }
+    #rfa-app .privacy-note {
+      font-size: 10px; color: rgba(255,255,255,0.25);
+      text-align: center; margin-top: 10px;
+    }
+
+    #rfa-app .btn-restart {
+      display: block; width: 100%; margin-top: 20px;
+      padding: 0; background: none; border: none;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 11px; color: var(--gray-lt);
+      cursor: pointer; text-align: center; letter-spacing: 0.05em;
+    }
+    #rfa-app .btn-restart:hover { color: var(--gray); }
+
+    @media (max-width: 520px) {
+      #rfa-app .what-grid { grid-template-columns: 1fr; }
+      #rfa-app .lead-card { padding: 22px 18px; }
+      #rfa-app .welcome-h1 { font-size: 24px; }
+      #rfa-app .scale-row { gap: 3px; }
+      #rfa-app .scale-btn { font-size: 10px; padding: 9px 1px; }
+      #rfa-app .shb-scale { flex-direction: column; gap: 2px; }
+      #rfa-app .safety-options { gap: 6px; }
+      #rfa-app .rfa-live { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+  /* HÁROM TERÜLET */
+  .areas { background: #fff; }
+  .area-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .area { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 30px 26px 26px; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+  .area:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(52,73,94,.1); }
+  .area-ico { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .area-ico svg { width: 26px; height: 26px; }
+  .area h3 { font-family: 'Glegoo', serif; font-weight: 700; font-size: 1.25rem; margin-bottom: 8px; }
+  .area p { font-size: .92rem; color: var(--muted); flex-grow: 1; }
+  .area .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .area .tags span { font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: #fff; border: 1px solid var(--border); color: var(--muted); }
+
+  /* HÁROMSZÖGEK */
+  .tri-sec { background: var(--offwhite); }
+  .tri-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .tri { background: #fff; border-radius: 14px; border: 1px solid var(--border); padding: 32px 30px; text-align: center; }
+  .tri .kicker { margin-bottom: 6px; }
+  .tri h3 { font-family: 'Glegoo', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 16px; }
+  .tri svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto 18px; }
+  .tri p { font-size: .93rem; color: var(--muted); max-width: 42ch; margin: 0 auto; }
+  .tri p + p { margin-top: 10px; }
+  .tri .q { font-family: 'Glegoo', serif; font-style: italic; color: var(--text); }
+
+  /* INVESZTOR TRÉNING */
+  .training { background: var(--slate); color: #fff; position: relative; overflow: hidden; }
+  .training::before { content: ''; position: absolute; width: 640px; height: 640px; border-radius: 50%; left: -260px; bottom: -300px; background: radial-gradient(circle, rgba(212,168,50,.14) 0%, transparent 65%); pointer-events: none; }
+  .training-in { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .training h2 { color: #fff; }
+  .training h2 em { color: var(--sun-lt); }
+  .training .kicker { color: var(--sun-lt); }
+  .training p { color: rgba(255,255,255,.8); margin-top: 14px; max-width: 54ch; }
+  .training .big { font-family: 'Glegoo', serif; font-size: 1.35rem; color: #fff; margin-top: 20px; }
+  .tr-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .tr-list li { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 16px 18px; font-size: .95rem; color: rgba(255,255,255,.88); }
+  .tr-list li b { color: #fff; display: block; }
+  .tr-list .n { width: 30px; height: 30px; border-radius: 50%; background: var(--sun); color: #fff; font-weight: 700; font-size: .85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .training-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* KONZULTÁCIÓ + MONEY MAP */
+  .mentor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .mentor { border-radius: 14px; padding: 34px 32px; border: 1px solid var(--border); background: var(--card); border-top: 5px solid; display: flex; flex-direction: column; }
+  .mentor .kicker { margin-bottom: 6px; }
+  .mentor h3 { font-family: 'Glegoo', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 10px; }
+  .mentor p { font-size: .95rem; color: var(--muted); }
+  .mentor ul { list-style: none; margin: 16px 0 24px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+  .mentor li { font-size: .92rem; padding-left: 22px; position: relative; color: var(--text); }
+  .mentor li::before { content: '→'; position: absolute; left: 0; font-weight: 700; }
+  .mentor.green { border-top-color: var(--green); } .mentor.green .kicker, .mentor.green li::before { color: var(--green-mid); }
+  .mentor.blue { border-top-color: var(--blue); } .mentor.blue .kicker, .mentor.blue li::before { color: var(--blue); }
+  .mentor.blue .btn { background: var(--blue); border-color: var(--blue); }
+  .mentor.blue .btn:hover { background: #178a94; border-color: #178a94; box-shadow: 0 10px 24px rgba(29,159,170,.28); }
+  .mentor .btn { align-self: flex-start; }
+
+  /* ÚT (FOLYAMAT) */
+  .path { background: var(--offwhite); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .step-n { width: 46px; height: 46px; border-radius: 50%; background: var(--slate); color: #fff; font-family: 'Glegoo', serif; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 1.1rem; }
+  .step h3 { font-family: 'Glegoo', serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+  .step p { font-size: .92rem; color: var(--muted); }
+
+  /* KAPCSOLAT / ŰRLAP */
+  .contact { background: var(--slate); color: #fff; }
+  .contact-in { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .contact h2 { color: #fff; }
+  .contact h2 em { color: var(--green); }
+  .contact .kicker { color: var(--green); }
+  .contact .lead { color: rgba(255,255,255,.78); }
+  .host { display: flex; align-items: center; gap: 16px; margin-top: 30px; padding: 18px 20px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; }
+  .host .av { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #fff; font-family: 'Glegoo', serif; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+  .host .av img { width: 100%; height: 100%; object-fit: cover; }
+  .host b { display: block; font-family: 'Glegoo', serif; font-size: 1.1rem; }
+  .host span { font-size: .85rem; color: rgba(255,255,255,.7); }
+  .contact-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .contact-list a { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+  .contact-list a:hover { color: var(--green); }
+  .contact-list .ic { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-list svg { width: 18px; height: 18px; }
+  .form-card { background: #fff; color: var(--text); border-radius: 12px; padding: 30px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .form-card h3 { font-family: 'Glegoo', serif; font-size: 1.3rem; margin-bottom: 4px; }
+  .form-card > p { font-size: .88rem; color: var(--gray); margin-bottom: 20px; }
+  .field { margin-bottom: 14px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field label, .field .lbl { display: block; font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--gray); font-weight: 700; margin-bottom: 6px; }
+  .field input, .field select { width: 100%; font-family: inherit; font-size: .95rem; color: var(--text); background: var(--offwhite); border: 1px solid var(--border); border-radius: 6px; padding: 12px 13px; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--green); background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { display: inline-flex; align-items: center; gap: 7px; font-size: .88rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--muted); background: var(--offwhite); border: 1px solid var(--border); border-radius: 20px; padding: 7px 14px; cursor: pointer; margin: 0; }
+  .chips input { width: auto; accent-color: var(--green); }
+  .chips label:has(input:checked) { background: rgba(76,172,105,.1); border-color: var(--green); color: var(--green-dark); }
+  .field-check { display: flex; align-items: flex-start; gap: 9px; font-size: .8rem; color: var(--gray); line-height: 1.5; margin: 6px 0 10px; }
+  .field-check input { margin-top: 3px; accent-color: var(--green); }
+  .field-check a { color: var(--green-mid); }
+  .form-card .btn { width: 100%; margin-top: 8px; }
+  .thanks { display: none; text-align: center; padding: 30px 6px; }
+  .thanks h3 { color: var(--green-mid); margin-bottom: 8px; }
+  .form-card.done form, .form-card.done > h3, .form-card.done > p { display: none; }
+  .form-card.done .thanks { display: block; }
+
+  /* FOOTER */
+  .ftr { background: #283746; color: rgba(255,255,255,.55); font-size: .8rem; padding: 30px 0 34px; }
+  .ftr-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
+  .ftr-top a { color: rgba(255,255,255,.7); text-decoration: none; }
+  .ftr-top a:hover { color: #fff; }
+  .ftr p.legal { margin-top: 14px; font-size: .74rem; color: rgba(255,255,255,.38); line-height: 1.6; max-width: 95ch; }
+
+  /* MOBIL ALSÓ CTA SÁV */
+  .mbar { display: none; }
+
+  @media (max-width: 1000px) {
+    .area-grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .hdr-nav a:not(.btn) { display: none; }
+  }
+  @media (max-width: 860px) {
+    .hero-in, .indep-in, .training-in, .contact-in { grid-template-columns: 1fr; gap: 40px; }
+    .hero-in { padding-top: 56px; padding-bottom: 64px; }
+    .tri-grid, .mentor-grid { grid-template-columns: 1fr; }
+    .stages { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
+    #rfa-app { padding: 28px 22px 36px; border-radius: 14px; }
+  }
+  @media (max-width: 600px) {
+    body { padding-bottom: 72px !important; }
+    .sec { padding: 56px 0; }
+    .hdr-in { height: 64px; }
+    .brand img { height: 38px; }
+    .brand b { font-size: .9rem; }
+    .brand span { font-size: .58rem; }
+    .hdr .btn { display: none; }
+    .hero-ctas, .training-ctas { flex-direction: column; align-items: stretch; text-align: center; }
+    .hero-trust { flex-direction: column; gap: 10px; }
+    .area-grid, .steps { grid-template-columns: 1fr; }
+    .stages { grid-template-columns: 1fr; gap: 10px; }
+    .field-row { grid-template-columns: 1fr; gap: 0; }
+    #rfa-app { padding: 22px 16px 30px; }
+    .form-card { padding: 24px 18px; }
+    .mentor { padding: 26px 22px; }
+    .mbar { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #fff; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(0,0,0,.12); }
+    .mbar .btn { padding: 13px 10px; font-size: .74rem; }
+  }
+
+  #page-wrapper,.page-wrapper,.funnelish-page,.page-content-wrapper,[data-section],[data-element],.container,.container-fluid,.entry-content,.site-main,#content,#main {
+    max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; box-sizing: border-box !important;
+  }
+  /* GHL (LeadConnector) szekció / sor / oszlop / egyedi kód burkolók: teljes szélesség, nincs belső margó */
+  .hl_page-preview--content,.hl_page-preview--content > div,
+  .c-section,.c-row,.c-column,.c-wrapper,.c-custom-code,.c-custom-code-wrapper,.custom-code-container,
+  .fullSection,.fullContainer,.full-center,.inner,.vertical,.col-inner,.row-align-center,
+  [id^="section-"],[id^="row-"],[id^="col-"],[id^="custom-code-"] {
+    max-width: 100% !important; width: 100% !important;
+    padding-left: 0 !important; padding-right: 0 !important;
+    margin-left: 0 !important; margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  [id^="section-"],[id^="row-"],[id^="col-"],[id^="custom-code-"],.c-section,.c-row,.c-column { padding-top: 0 !important; padding-bottom: 0 !important; overflow: visible !important; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- HEADER (azonos szerkezet a hitel.milion.hu oldallal) -->
+<header class="hdr band">
+  <div class="c hdr-in">
+    <a class="brand" href="#top">
+      <img src="https://assets.cdn.filesafe.space/1MqJAjW5c5vCvi8dG9Zt/media/69b04b3abfc81f6d8c4dfc5f.png" alt="Milion logo">
+      <div><b>Herczeg László</b><span>Befektetési edukáció</span></div>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#rfa">RFA-teszt</a>
+      <a href="#teruletek">Befektetések</a>
+      <a href="#trening">Invesztor tréning</a>
+      <a href="#mentoralas">Konzultáció</a>
+      <a class="btn" href="#rfa">Kiszámolom az RFA-m</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero band" id="top">
+  <div class="c hero-in">
+    <div>
+      <p class="kicker">Pénzügyi függetlenség · tudatos vagyonépítés</p>
+      <h1>Ne csak a pénzért dolgozz. <em>Dolgozzon a pénzed is érted.</em></h1>
+      <p class="sub">A munkádtól független jövedelmeid ma az életszínvonalad hány százalékát fedezik? <span class="arrow">&rarr;</span> Az RFA-mutató megmutatja, honnan indulsz.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#rfa">Kiszámolom az RFA-m</a>
+        <a class="btn btn-light" href="#trening">Invesztor tréning</a>
+      </div>
+      <div class="hero-trust">
+        <span><span class="ck"><svg><use href="#i-check"/></svg></span>Ingyenes teszt, kb. 3 perc</span>
+        <span><span class="ck"><svg><use href="#i-check"/></svg></span>Azonnali eredmény</span>
+        <span><span class="ck"><svg><use href="#i-check"/></svg></span>Edukáció, nem termékértékesítés</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#4cac69" stroke-width="9" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="94.3" transform="rotate(-90 60 60)"/>
+        <text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Glegoo, serif" font-size="26" font-weight="700">70%</text>
+        <text x="60" y="76" text-anchor="middle" fill="rgba(255,255,255,.55)" font-family="Open Sans, sans-serif" font-size="9" letter-spacing="2">RFA</text>
+      </svg>
+      <div class="hc-label">Relatív Függetlenségi Arány</div>
+      <div class="hc-formula">RFA = <em>havi független jövedelem</em><br>÷ havi életszínvonal-költség</div>
+      <div class="hc-q">Pl. 350 000 Ft ÷ 500 000 Ft = 70%</div>
+    </div>
+  </div>
+</section>
+
+<!-- PÉNZÜGYI FÜGGETLENSÉG + RFA -->
+<section class="sec band" id="fuggetlenseg">
+  <div class="c">
+    <div class="indep-in">
+      <div>
+        <p class="kicker">A Milion gondolat</p>
+        <h2>Mit tennél, ha elérnéd a <em>100%-ot?</em></h2>
+        <p>A legtöbben a munkájukból élnek. Ez rendben van. A kérdés az, hogy mi történik, ha egy hónapig nem dolgozol.</p>
+        <p>Az RFA (Relatív Függetlenségi Arány) azt méri, hogy a munkavégzésedtől független jövedelmeid milyen arányban fedezik a jelenlegi életszínvonalad költségeit. 100%-nál anyagilag szabad vagy: a dolgozás választás, nem kényszer.</p>
+        <p>A cél nem egy szám. Hanem a kérdés: <b>mire használnád ezt a szabadságot?</b></p>
+      </div>
+      <div class="contrast">
+        <div class="contrast-row"><b>Aktív jövedelem</b><span>Időt cserélsz pénzre. Ha megállsz <span class="arrow">&rarr;</span> megáll a bevétel is.</span></div>
+        <div class="contrast-row on"><b>Független jövedelem</b><span>Az eszközeid dolgoznak: értékpapír, ingatlan, vállalkozás. Akkor is beérkezik, ha te épp mással foglalkozol.</span></div>
+        <div class="contrast-row"><b>A tudatos vagyonépítés</b><span>Lépésről lépésre tolja át a hangsúlyt az elsőről a második felé.</span></div>
+      </div>
+    </div>
+    <div class="stages" aria-label="RFA szintek">
+      <div class="stage" style="border-color:#7F77DD"><b>Kezdő</b><span>0–19%</span></div>
+      <div class="stage" style="border-color:#378ADD"><b>Épülőben</b><span>20–49%</span></div>
+      <div class="stage" style="border-color:#C9952A"><b>Félúton</b><span>50–74%</span></div>
+      <div class="stage" style="border-color:#4cac69"><b>Küszöbön</b><span>75–99%</span></div>
+      <div class="stage" style="border-color:#1D9E75"><b>Szabad</b><span>100%+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RFA TESZT (beágyazott, az eredeti RFA & Életcél Diagnózis alapján) -->
+<section class="sec rfa-sec band" id="rfa">
+  <div class="c">
+    <div class="sec-head">
+      <p class="kicker">RFA-teszt</p>
+      <h2>Hol tartasz <em>most?</em></h2>
+      <p class="lead">Kb. 3 perc. A végén azonnal látod az RFA-dat, a befektetői érettségedet és a Céltudatossági Indexedet.</p>
+    </div>
+    <div id="rfa-app">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div id="screen"></div>
+    </div>
+    <p class="rfa-legal">A teszt eredménye tájékoztató jellegű önértékelés, nem minősül befektetési tanácsadásnak.</p>
+  </div>
+</section>
+
+<!-- A BEFEKTETÉSEK HÁROM TERÜLETE -->
+<section class="sec areas band" id="teruletek">
+  <div class="c">
+    <div class="sec-head">
+      <p class="kicker">Honnan jöhet a független jövedelem?</p>
+      <h2>A befektetések <em>három területe</em></h2>
+      <p class="lead">Nincs „legjobb” eszköz. Mindhárom másra jó, és mindháromnak megvan az ára.</p>
+    </div>
+    <div class="area-grid">
+      <div class="area">
+        <div class="area-ico" style="background:rgba(29,159,170,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#1d9faa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></div>
+        <h3>Értékpapír</h3>
+        <p>Kötvények, részvények, befektetési alapok. Kis összeggel is elkezdhető és jól skálázható, de az árfolyam ingadozik <span class="arrow">&rarr;</span> türelmet és fegyelmet kér.</p>
+        <div class="tags"><span>Kötvény</span><span>Részvény</span><span>Alapok / ETF</span><span>TBSZ</span></div>
+      </div>
+      <div class="area">
+        <div class="area-ico" style="background:rgba(76,172,105,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#3a9558" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
+        <h3>Ingatlan</h3>
+        <p>Bérbeadásból származó jövedelem és értéknövekedés. Kézzelfogható és sokak számára ismerős, de tőkeigényes és nehezebben váltható pénzre.</p>
+        <div class="tags"><span>Bérbeadás</span><span>Értéknövekedés</span><span>Hozamszámítás</span></div>
+      </div>
+      <div class="area">
+        <div class="area-ico" style="background:rgba(150,139,217,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#968bd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg></div>
+        <h3>Vállalkozás</h3>
+        <p>A legnagyobb hozampotenciál. De csak akkor független jövedelem, ha nélküled is működik <span class="arrow">&rarr;</span> különben csak egy jobban fizető munkahely.</p>
+        <div class="tags"><span>Rendszerek</span><span>Csapat</span><span>Részesedés</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KÉT HÁROMSZÖG -->
+<section class="sec tri-sec band" id="haromszogek">
+  <div class="c">
+    <div class="sec-head">
+      <p class="kicker">Döntési rendszer, nem tipp</p>
+      <h2>Két háromszög, amely <em>minden döntés mögött ott van</em></h2>
+    </div>
+    <div class="tri-grid">
+      <div class="tri">
+        <p class="kicker">Az eszköz oldaláról</p>
+        <h3>Befektetési háromszög</h3>
+        <svg viewBox="0 0 320 250" aria-label="Hozam, biztonság, likviditás">
+          <polygon points="160,30 290,220 30,220" fill="rgba(76,172,105,.08)" stroke="#4cac69" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="160" cy="30" r="9" fill="#4cac69"/><circle cx="290" cy="220" r="9" fill="#1d9faa"/><circle cx="30" cy="220" r="9" fill="#968bd9"/>
+          <text x="160" y="16" text-anchor="middle" font-family="Glegoo, serif" font-size="17" fill="#324354">Hozam</text>
+          <text x="290" y="246" text-anchor="middle" font-family="Glegoo, serif" font-size="17" fill="#324354">Likviditás</text>
+          <text x="30" y="246" text-anchor="middle" font-family="Glegoo, serif" font-size="17" fill="#324354">Biztonság</text>
+          <text x="160" y="160" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#6B7B8D">egyszerre mindhárom</text>
+          <text x="160" y="177" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#6B7B8D">nem maximalizálható</text>
+        </svg>
+        <p>A pénzügyekben nincs svédasztal. Magas hozamot, teljes biztonságot és azonnali hozzáférést szeretnénk, de ezek húzzák egymást.</p>
+        <p>Ha az egyikből többet kérsz <span class="arrow">&rarr;</span> a másikból engedned kell.</p>
+        <p class="q">A célodhoz melyik arány a megfelelő?</p>
+      </div>
+      <div class="tri">
+        <p class="kicker">A te oldaladról</p>
+        <h3>Befektetői háromszög</h3>
+        <svg viewBox="0 0 320 250" aria-label="Tudás, idő, pénz">
+          <polygon points="160,30 290,220 30,220" fill="rgba(212,168,50,.08)" stroke="#D4A832" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="160" cy="30" r="9" fill="#D4A832"/><circle cx="290" cy="220" r="9" fill="#4e5d6d"/><circle cx="30" cy="220" r="9" fill="#4cac69"/>
+          <text x="160" y="16" text-anchor="middle" font-family="Glegoo, serif" font-size="17" fill="#324354">Tudás</text>
+          <text x="290" y="246" text-anchor="middle" font-family="Glegoo, serif" font-size="17" fill="#324354">Pénz</text>
+          <text x="30" y="246" text-anchor="middle" font-family="Glegoo, serif" font-size="17" fill="#324354">Idő</text>
+          <text x="160" y="160" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#6B7B8D">ami az egyikből hiányzik,</text>
+          <text x="160" y="177" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#6B7B8D">azt a másik kettő pótolja</text>
+        </svg>
+        <p>Minden befektetéshez kell tudás, idő és pénz. Senkinek nincs mindháromból korlátlanul.</p>
+        <p>A tudás az egyetlen, amelyet bárki elkezdhet építeni <span class="arrow">&rarr;</span> már ma.</p>
+        <p class="q">Te melyikből adsz ma a legtöbbet?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESZTOR KÁRTYA TRÉNING -->
+<section class="sec training band" id="trening">
+  <div class="c training-in">
+    <div>
+      <p class="kicker">Invesztor Kártya Tréning</p>
+      <h2>Nem tippeket adunk. <em>Rendszert.</em></h2>
+      <p>Játékos, interaktív formában tárjuk fel, hogyan függ össze a hozam, a biztonság és a likviditás, és milyen döntési logika mentén érdemes választani.</p>
+      <p>Ha nem csak lehetőségeket szeretnél látni a piacon, hanem egy döntési rendszert a fejedben, itt a helyed.</p>
+      <div class="training-ctas">
+        <a class="btn" href="#kapcsolat" data-topic="Invesztor Kártya Tréning">Jelentkezem a tréningre</a>
+      </div>
+    </div>
+    <ul class="tr-list">
+      <li><span class="n">1</span><div><b>Játék, nem előadás</b>Döntéseket hozol, és azonnal látod a következményüket.</div></li>
+      <li><span class="n">2</span><div><b>Saját Invesztor kártyapakli</b>Hazaviheted és később is használhatod.</div></li>
+      <li><span class="n">3</span><div><b>30 perces egyéni konzultáció</b>A részvételi díj tartalmazza.</div></li>
+      <li><span class="n">4</span><div><b>Kis létszám</b>A játék jellege miatt a helyek száma korlátozott.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- KONZULTÁCIÓ + MONEY MAP MENTORÁLÁS -->
+<section class="sec band" id="mentoralas">
+  <div class="c">
+    <div class="sec-head">
+      <p class="kicker">Személyes támogatás</p>
+      <h2>Ha a saját számaidra <em>szabott utat keresel</em></h2>
+    </div>
+    <div class="mentor-grid">
+      <div class="mentor green">
+        <p class="kicker">Első lépés</p>
+        <h3>Személyes konzultáció</h3>
+        <p>Átnézzük az RFA-eredményedet és a jelenlegi helyzetedet, és megnézzük, merre érdemes elindulni.</p>
+        <ul>
+          <li>Az RFA-d értelmezése a te számaidon</li>
+          <li>Melyik terület illik hozzád: értékpapír, ingatlan, vállalkozás</li>
+          <li>Személyesen vagy online</li>
+        </ul>
+        <a class="btn" href="#kapcsolat" data-topic="Személyes konzultáció">Konzultációt kérek</a>
+      </div>
+      <div class="mentor blue">
+        <p class="kicker">Hosszú távon</p>
+        <h3>Milion Money Map mentorálás</h3>
+        <p>Mentorprogram azoknak, akik nem egy döntést, hanem egy egész rendszert szeretnének felépíteni.</p>
+        <ul>
+          <li>A Money Map segítségével látod az egész pénzügyi térképedet</li>
+          <li>Lépésről lépésre, mentorral az oldaladon</li>
+          <li>A konzultáció után kapcsolódhatsz be</li>
+        </ul>
+        <a class="btn" href="#kapcsolat" data-topic="Money Map mentorálás">Érdekel a mentorálás</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AZ ÚT -->
+<section class="sec path band" id="ut">
+  <div class="c">
+    <div class="sec-head">
+      <p class="kicker">Így haladunk együtt</p>
+      <h2>Négy lépés a <em>tudatos vagyonépítésig</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><h3>RFA-teszt</h3><p>Megnézed, hol tartasz ma. Ingyenes, kb. 3 perc.</p></div>
+      <div class="step"><div class="step-n">2</div><h3>Edukáció</h3><p>Befektetési témájú e-mail sorozat, ha kéred. Rövid gondolatok, nem reklám.</p></div>
+      <div class="step"><div class="step-n">3</div><h3>Tréning vagy konzultáció</h3><p>Invesztor Kártya Tréning vagy személyes beszélgetés a saját számaidról.</p></div>
+      <div class="step"><div class="step-n">4</div><h3>Money Map mentorálás</h3><p>Ha hosszú távú rendszert építenél, mentorral az oldaladon.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KAPCSOLAT -->
+<section class="sec contact band" id="kapcsolat">
+  <div class="c contact-in">
+    <div>
+      <p class="kicker">Jelentkezés</p>
+      <h2>Kezdjük egy <em>beszélgetéssel</em></h2>
+      <p class="lead">Jelentkezz tréningre, kérj konzultációt, vagy jelezd, mi érdekel. Hamarosan felvesszük veled a kapcsolatot.</p>
+      <div class="host">
+        <!-- FOTÓ: ide jön Herczeg László fotója: <img src="..." alt="Herczeg László"> (a "HL" monogram helyére) -->
+        <div class="av">HL</div>
+        <div><b>Herczeg László</b><span>Milion · befektetési edukáció és mentorálás</span></div>
+      </div>
+      <ul class="contact-list">
+        <li><a href="tel:+36709307927"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>+36 70 930 7927</a></li>
+        <li><a href="mailto:info@milion.hu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg></span>info@milion.hu</a></li>
+      </ul>
+    </div>
+    <div class="form-card" id="formCard">
+      <h3>Miben segíthetünk?</h3>
+      <p>Pár adat, és hamarosan jelentkezünk.</p>
+      <form id="leadForm" novalidate>
+        <div class="field"><label for="f-topic">Mi érdekel?</label>
+          <select id="f-topic" name="topic">
+            <option>Invesztor Kártya Tréning</option>
+            <option>Személyes konzultáció</option>
+            <option>Money Map mentorálás</option>
+            <option>Egyéb kérdés</option>
+          </select>
+        </div>
+        <div class="field"><span class="lbl">Melyik terület érdekel? <span style="text-transform:none;letter-spacing:0;font-weight:400">(nem kötelező)</span></span>
+          <div class="chips">
+            <label><input type="checkbox" name="interest" value="Értékpapír"> Értékpapír</label>
+            <label><input type="checkbox" name="interest" value="Ingatlan"> Ingatlan</label>
+            <label><input type="checkbox" name="interest" value="Vállalkozás"> Vállalkozás</label>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-last">Vezetéknév*</label><input type="text" id="f-last" required autocomplete="family-name"></div>
+          <div class="field"><label for="f-first">Keresztnév*</label><input type="text" id="f-first" required autocomplete="given-name"></div>
+        </div>
+        <div class="field"><label for="f-phone">Telefonszám*</label><input type="tel" id="f-phone" required autocomplete="tel" placeholder="+36 ..."></div>
+        <div class="field"><label for="f-email">E-mail*</label><input type="email" id="f-email" required autocomplete="email"></div>
+        <label class="field-check"><input type="checkbox" id="f-consent" required> <span>Hozzájárulok, hogy a Milion Tréning Kft. a megadott elérhetőségeimen felvegye velem a kapcsolatot a jelentkezésemmel kapcsolatban. <a href="https://milion.hu/adatkezelesi-tajekoztato" target="_blank" rel="noopener">Adatvédelmi tájékoztató</a></span></label>
+        <label class="field-check"><input type="checkbox" id="f-edu"> <span>Kérek befektetési témájú edukációs e-maileket is. Bármikor leiratkozhatok.</span></label>
+        <button class="btn" type="submit" id="submitBtn">Elküldöm</button>
+      </form>
+      <div class="thanks"><h3>Köszönjük, megkaptuk!</h3><p>Hamarosan felvesszük veled a kapcsolatot.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ftr band">
+  <div class="c">
+    <div class="ftr-top">
+      <span>&copy; 2026 Milion Tréning Kft. &middot; befektetes.milion.hu</span>
+      <span><a href="https://hitel.milion.hu">hitel.milion.hu</a> &middot; <a href="https://milion.hu">milion.hu</a></span>
+    </div>
+    <p class="legal">Az oldalon található tartalmak, az RFA-teszt és a tréningek kizárólag oktatási és tájékoztató célúak; nem minősülnek befektetési tanácsadásnak, befektetési elemzésnek vagy ajánlattételnek. A befektetések kockázattal járnak, a befektetett összeg csökkenhet, a múltbeli hozamok nem garantálják a jövőbeli hozamokat. Befektetési döntés előtt tájékozódj a termék dokumentációjából, és szükség esetén kérj szakmai tanácsot.</p>
+    <!-- TODO (éles indulás előtt): értékpapír-közvetítés jogi háttere és szolgáltatói tájékoztatás (közvetítői státusz, jogosultság, MNB-nyilvántartás) – Laci jelezte, hogy pontosítani kell. -->
+  </div>
+</footer>
+
+<!-- MOBIL ALSÓ CTA SÁV -->
+<div class="mbar">
+  <a class="btn btn-ghost" href="#rfa">RFA-teszt</a>
+  <a class="btn" href="#kapcsolat">Jelentkezés</a>
+</div>
+
+<script>
+/* ═══ MÉRÉS: események a GTM / GA4 / Meta Pixel felé (ha be vannak kötve) ═══ */
+function track(ev, data) {
+  data = data || {};
+  try {
+    (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, data));
+    if (typeof window.gtag === 'function') window.gtag('event', ev, data);
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', ev, data);
+  } catch (e) {}
+}
+/* UTM-paraméterek megőrzése a munkameneten belül (forrás mérése) */
+var UTM = (function () {
+  var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'], out = {};
+  try {
+    var qs = new URLSearchParams(location.search);
+    keys.forEach(function (k) {
+      var v = qs.get(k);
+      if (v) sessionStorage.setItem('milion_' + k, v);
+      out[k] = v || sessionStorage.getItem('milion_' + k) || '';
+    });
+  } catch (e) { keys.forEach(function (k) { out[k] = ''; }); }
+  return out;
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+const SECTIONS = [
+  {
+    id: 'erettseg',
+    label: 'Befektetői érettség',
+    shortLabel: 'Tudás & szemlélet',
+    color: '#C9952A',
+    icon: '📊',
+    intro: 'Az alábbi kérdések azt mérik, milyen mélyen ismered és alkalmazod a pénzügyi függetlenség eszközeit.',
+    qs: [
+      'Tudom, mennyi a havi nettó bevételem és kiadásom – közel pontosan.',
+      'Ki tudom számítani egy ingatlan éves hozamát (éves bérleti díj ÷ pillanatnyi eladási érték × 100).',
+      'Ismerem az ingatlan bérbeadás főbb kockázatait (nem fizetés, amortizáció, likviditási kockázat).',
+      'Tudom, mennyi az életem inflációja – mennyivel nőnek évente a saját kiadásaim.',
+      'Ismerem a kötvény- és részvénytípusú értékpapírok főbb jellemzőit és különbségeit.',
+      'Tisztában vagyok az adóoptimalizált befektetési formákkal (TBSZ, NYESZ, önkéntes pénztár).',
+      'Alkalmazom a hozam–likviditás–kockázat hármas szempontrendszert befektetési döntéseimben.',
+      'Rendszeresen képzem magam pénzügy és befektetések területén (könyv, tréning, podcast).',
+      'Kiadásaimat tudatosan és kontroll alatt tartom, impulzív vásárlások ritkán jellemzőm rám.',
+      'Van konkrét tervem arra, hogyan növelem a passzív jövedelmemet a következő 1–3 évben.'
+    ]
+  },
+  {
+    id: 'eti',
+    label: 'Céltudatossági Index',
+    shortLabel: 'CTI',
+    color: '#378ADD',
+    icon: '🧭',
+    intro: 'Az alábbi kérdések azt mérik, mennyire tisztán látod, mit tennél az anyagi szabadságoddal.',
+    qs: [
+      'Ismerem az RFA fogalmát, és amennyiben elérem a 100%-os RFA értéket, tudom, hogyan tölteném az időmet.',
+      'Vannak pénzügyi céljaim, ami mögött konkrét, értelmes életvízió áll.',
+      'Mindig arra fordítom az időmet, amire szeretnék, és ebben a pénz nem jelent korlátot.',
+      'Azt a munkát végzem, amit szeretek, és az itt kapott anyagiakkal is elégedett vagyok.',
+      'Jelenlegi döntéseim összhangban vannak azzal a jövővel, amelyet magamnak szeretnék.'
+    ]
+  }
+];
+
+const ALL_QUESTIONS = [];
+SECTIONS.forEach((sec, si) => {
+  sec.qs.forEach((q, qi) => {
+    ALL_QUESTIONS.push({ secIdx: si, qIdx: qi, key: sec.id + '_' + qi });
+  });
+});
+const TOTAL_Q = ALL_QUESTIONS.length;
+
+const SAFETY_OPTIONS = [
+  { val: '0',    label: 'Nincs',    icon: '⚠️' },
+  { val: '1-2',  label: '1–2 hó',   icon: '🟡' },
+  { val: '3-6',  label: '3–6 hó',   icon: '🟢' },
+  { val: '6-12', label: '6–12 hó',  icon: '💪' },
+  { val: '12+',  label: '12+ hó',   icon: '🏆' }
+];
+
+const SAFETY_INFO = {
+  '':    { label: '—',                   color: '#A8B4BE', note: '' },
+  '0':   { label: 'Nincs biztonsági háló', color: '#e74c3c', note: 'Sürgős prioritás: legalább 3 havi tartalék felépítése.' },
+  '1-2': { label: '1–2 havi tartalék',   color: '#e67e22', note: 'Az ajánlott 3–6 hónapos szint alatt vagy.' },
+  '3-6': { label: '3–6 havi tartalék',   color: '#1D9E75', note: 'Az ajánlott szinten vagy – szilárd alap.' },
+  '6-12':{ label: '6–12 havi tartalék',  color: '#4cac69', note: 'Erős biztonsági háló, fókuszálhatsz a befektetésre.' },
+  '12+': { label: '12+ havi tartalék',   color: '#378ADD', note: 'Kivételes tartalék – pénzügyi biztonság garantált.' }
+};
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let step = 'welcome';
+let answers = {};
+let rfaData = { lifestyle: 0, realestate: 0, investments: 0, business: 0, safety: '' };
+let leadSubmitted = false;
+let leadLastName = '', leadFirstName = '', leadEmail = '', leadPhone = '', leadConsent = false, leadEdu = false;
+// Tanácsadói kód a linkből (?ref=...). Ismert kódok kis-/nagybetűtől függetlenül → pontosan úgy, ahogy a GHL workflow várja.
+const AGENT_CODES = ['FWETS', 'HVJSU', '5EZGU', 'K7M4Q', 'test']; // Zubor Tamás, Moricz Adam, Herczeg László, Gyuri, teszt
+const leadAgent = (function () {
+  const raw = (new URLSearchParams(window.location.search).get('ref') || '').trim();
+  return AGENT_CODES.find(k => k.toLowerCase() === raw.toLowerCase()) || raw || '5EZGU'; // alapértelmezés ezen az oldalon: Herczeg László
+})();
+
+/* ═══════════════════════════════════════════
+   SCORING
+═══════════════════════════════════════════ */
+function rfaPassive() {
+  return rfaData.realestate + rfaData.investments + rfaData.business;
+}
+function rfaPercent() {
+  if (!rfaData.lifestyle) return 0;
+  return (rfaPassive() / rfaData.lifestyle) * 100;
+}
+function sectionScore(si) {
+  const sec = SECTIONS[si];
+  const sum = sec.qs.reduce((s, _, qi) => s + (answers[sec.id + '_' + qi] || 0), 0);
+  return Math.round((sum / (sec.qs.length * 10)) * 100);
+}
+function levelLabel(pct) {
+  if (pct >= 80) return 'Kiemelkedő';
+  if (pct >= 60) return 'Fejlett';
+  if (pct >= 40) return 'Fejlődő';
+  return 'Alapszint';
+}
+function getRFAProfile(pct) {
+  if (pct >= 100) return { name: 'Szabad',    color: '#1D9E75', icon: '🦋',
+    desc: 'Passzív jövedelmed fedezi vagy meghaladja a teljes életszínvonaladat. Anyagilag szabad vagy.' };
+  if (pct >= 75)  return { name: 'Küszöbön',  color: '#4cac69', icon: '🌅',
+    desc: 'Már a háromnegyedénél vagy – egy tudatos lépéssel a teljes függetlenség elérhető.' };
+  if (pct >= 50)  return { name: 'Félúton',   color: '#C9952A', icon: '🏗️',
+    desc: 'Szilárd alap, de a passzív jövedelem még nem fedezi teljesen az életszínvonaladat.' };
+  if (pct >= 20)  return { name: 'Épülőben',  color: '#378ADD', icon: '🌱',
+    desc: 'Az alapok megvannak, de a független jövedelem rendszere még fejlesztésre szorul.' };
+  return           { name: 'Kezdő',     color: '#7F77DD', icon: '🧭',
+    desc: 'Az út elején jársz. A legjobb nap az elindulásra – ma van.' };
+}
+function getInsight(rfaPct, eti) {
+  const rfaH = rfaPct >= 60, etiH = eti >= 60;
+  if  (rfaH  && etiH)  return 'Tudod, hova tartasz, és az anyagi feltételek is épülnek. A következő lépés a tempó tartása.';
+  if  (rfaH  && !etiH) return 'Az anyagi alap erős – de érdemes tisztázni, mire is szabadulsz fel. Az anyagi szabadság értéke az életcélban rejlik, amelynek megvalósítását lehetővé teszi.';
+  if  (!rfaH && etiH)  return 'Kristálytiszta az irány. Most az anyagi rendszer kiépítése a legfontosabb feladat – a miért megvan, ideje a hogyanra fókuszálni.';
+  return 'Az anyagi és a belső alapok egyaránt fejlesztést igényelnek. Éppen ezért ez a diagnózis a legjobb kiindulópont.';
+}
+function fmtFt(n) {
+  if (!n) return '0 Ft';
+  return Number(n).toLocaleString('hu-HU') + ' Ft';
+}
+
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+function setProgress(pct) {
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+let rfaStarted = false;
+function goTo(s) {
+  step = s;
+  if (s === 'contact' && !rfaStarted) { rfaStarted = true; track('rfa_start'); }
+  render();
+  const app = document.getElementById('rfa');
+  if (app) app.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function setAnswer(key, val) {
+  answers[key] = val;
+  document.querySelectorAll('[data-key="' + key + '"] .scale-btn').forEach(btn => {
+    btn.classList.toggle('selected', parseInt(btn.dataset.val) === val);
+  });
+  const card = document.querySelector('[data-key="' + key + '"]');
+  if (card) card.classList.add('answered');
+  const nb = document.getElementById('btn-next');
+  if (nb) nb.disabled = false;
+}
+function updateContactBtn() {
+  const btn = document.getElementById('btn-next-contact');
+  if (!btn) return;
+  btn.disabled = !(leadLastName.trim().length >= 2 && leadFirstName.trim().length >= 2 && /\S+@\S+\.\S+/.test(leadEmail) && leadPhone.trim().length >= 7 && leadConsent);
+}
+function updateRFAField(field, val) {
+  rfaData[field] = parseFloat(val) || 0;
+  refreshRFALive();
+}
+function setSafety(val) {
+  rfaData.safety = val;
+  document.querySelectorAll('.safety-btn').forEach(b =>
+    b.classList.toggle('selected', b.dataset.val === val));
+}
+function refreshRFALive() {
+  const pct     = rfaPercent();
+  const disp    = Math.min(pct, 100);
+  const circ    = 2 * Math.PI * 30;
+  const offset  = circ - (disp / 100) * circ;
+  const profile = getRFAProfile(pct);
+
+  const fill = document.getElementById('rfa-ring-fill');
+  if (fill) {
+    fill.setAttribute('stroke-dashoffset', offset.toFixed(1));
+    fill.setAttribute('stroke', profile.color);
+  }
+  const pe = document.getElementById('rfa-live-pct');
+  if (pe) pe.textContent = Math.round(pct) + '%';
+  const ne = document.getElementById('rfa-live-name');
+  if (ne) ne.textContent = profile.name;
+  const be = document.getElementById('rfa-live-breakdown');
+  if (be) be.textContent = rfaData.lifestyle
+    ? fmtFt(rfaPassive()) + ' / ' + fmtFt(rfaData.lifestyle) + ' havonta'
+    : 'Add meg az életszínvonaladat';
+
+  const nb = document.getElementById('btn-next-rfa');
+  if (nb) nb.disabled = !rfaData.lifestyle;
+}
+const GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/KzNytJpb2uxC92jrpRyk/webhook-trigger/1UZ6sA3XlQy71xupgYFP';
+
+function submitData() {
+  const payload = {
+    first_name: leadFirstName.trim(),
+    last_name:  leadLastName.trim(),
+    name:      (leadLastName.trim() + ' ' + leadFirstName.trim()).trim(),
+    email:     leadEmail,
+    phone:     leadPhone,
+    agent:     leadAgent,
+    score:     Math.round(rfaPercent()),
+    profile:   getRFAProfile(rfaPercent()).name,
+    lifestyle: rfaData.lifestyle,
+    passive:   rfaPassive(),
+    safety:    rfaData.safety,
+    knowledge: sectionScore(0),
+    eti:       sectionScore(1),
+    edukacios_emailek: leadEdu ? 'Igen' : 'Nem',
+    forras:    'befektetes.milion.hu – RFA-teszt',
+    oldal:     location.href.split('#')[0],
+    utm_source: UTM.utm_source, utm_medium: UTM.utm_medium, utm_campaign: UTM.utm_campaign, utm_content: UTM.utm_content
+  };
+  console.log('submitData:', payload);
+  const body = JSON.stringify(payload);
+  // Hiba esetén legfeljebb 2 újrapróbálkozás (2 s, majd 5 s múlva); a hibát a konzolba írjuk, nem nyeljük el csendben.
+  const send = (attempt) => fetch(GHL_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body,
+    keepalive: true
+  }).then(r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    console.log('submitData: elküldve');
+  }).catch(err => {
+    console.error('submitData: küldési hiba (' + (attempt + 1) + '. próbálkozás):', err);
+    if (attempt < 2) setTimeout(() => send(attempt + 1), attempt === 0 ? 2000 : 5000);
+  });
+  send(0);
+}
+
+/* ═══════════════════════════════════════════
+   SCREENS
+═══════════════════════════════════════════ */
+function renderWelcome() {
+  setProgress(0);
+  return `
+    <div class="screen">
+      <div class="welcome-tag">Ingyenes kalkulátor · kb. 3 perc</div>
+      <h2 class="welcome-h1">MILION <em>RFA</em> & Céltudatosság</h2>
+      <p class="welcome-sub">Relatív Függetlenségi Arány · Céltudatossági Index</p>
+      <p class="welcome-intro">
+        Az RFA megmutatja, hogy az eszközeidből származó bevételeid (vállalkozás, befektetés, értékpapír)
+        hány százalékban fedezik a havi kiadásaidat. Ha az arány eléri a 100%-ot,
+        anyagilag szabad vagy.<br><br>
+        A <strong>Céltudatossági Index (CTI)</strong> azt méri, mennyire tisztán látod,
+        mit tennél azzal a szabadsággal.
+      </p>
+
+      <div class="formula-card">
+        <div class="formula-label">A képlet</div>
+        <div class="formula-main">RFA = <em>Eszközökből származó bevétel</em> ÷ Havi kiadások</div>
+        <div class="formula-eg">
+          Vállalkozás · Befektetés · Értékpapír<br>
+          Pl. 350 000 Ft eszközbevétel ÷ 500 000 Ft havi kiadás = <strong>70% RFA</strong>
+        </div>
+      </div>
+
+      <div class="what-grid">
+        <div class="what-item">
+          <div class="what-icon">📐</div>
+          <div class="what-text"><strong>RFA kalkulátor</strong>Pontos arány a te számaid alapján</div>
+        </div>
+        <div class="what-item">
+          <div class="what-icon">📊</div>
+          <div class="what-text"><strong>Befektetői érettség</strong>Tudás, szemlélet, szokások – 10 kérdés</div>
+        </div>
+        <div class="what-item">
+          <div class="what-icon">🧭</div>
+          <div class="what-text"><strong>Céltudatossági Index</strong>Látod-e, mire szabad leszel? – 5 kérdés</div>
+        </div>
+        <div class="what-item">
+          <div class="what-icon">🛡️</div>
+          <div class="what-text"><strong>Biztonsági háló</strong>Hány hónapos tartalékod van?</div>
+        </div>
+      </div>
+
+      <div class="scale-hint-box">
+        <span class="shb-label">A kérdőívben</span>
+        <div class="shb-scale">
+          <span>1 = Egyáltalán nem jellemző rám</span>
+          <span>10 = Teljes mértékben jellemző rám</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goTo('contact')">Diagnózis indítása →</button>
+      <p class="welcome-note">Egyszerű kitöltés, azonnali eredmény.</p>
+    </div>`;
+}
+
+function renderContact() {
+  setProgress(10);
+  const ready = leadLastName.trim().length >= 2 && leadFirstName.trim().length >= 2 && /\S+@\S+\.\S+/.test(leadEmail) && leadPhone.trim().length >= 7 && leadConsent;
+  return `
+    <div class="screen">
+      <h2 class="demo-title">Egy lépés a diagnózis előtt</h2>
+      <p class="demo-intro">
+        Add meg az elérhetőségeidet, és a kitöltés végén azonnal megmutatjuk az RFA-eredményedet.
+      </p>
+      <div class="consult-callout">
+        <div class="consult-callout-icon">🎯</div>
+        <div class="consult-callout-text">
+          A kitöltők számára lehetőséget biztosítunk egy
+          <strong>ingyenes, 30 perces konzultációra</strong>,
+          ahol személyre szabott visszajelzést kaphatsz szakértőnk egyikétől – kötelezettség nélkül, személyesen vagy online.
+        </div>
+      </div>
+      <div class="name-row">
+        <input class="form-field-light" type="text" placeholder="Vezetéknév *"
+          autocomplete="family-name" value="${leadLastName}"
+          oninput="leadLastName=this.value; updateContactBtn()">
+        <input class="form-field-light" type="text" placeholder="Keresztnév *"
+          autocomplete="given-name" value="${leadFirstName}"
+          oninput="leadFirstName=this.value; updateContactBtn()">
+      </div>
+      <input class="form-field-light" type="email" placeholder="E-mail cím *"
+        autocomplete="email" value="${leadEmail}"
+        oninput="leadEmail=this.value; updateContactBtn()">
+      <input class="form-field-light" type="tel" placeholder="Telefonszám *"
+        autocomplete="tel" value="${leadPhone}"
+        oninput="leadPhone=this.value; updateContactBtn()">
+      <div class="consent-row-light">
+        <input type="checkbox" id="consent-cb"
+          ${leadConsent ? 'checked' : ''}
+          onchange="leadConsent=this.checked; updateContactBtn()">
+        <label class="consent-text-light" for="consent-cb">
+          Hozzájárulok, hogy a Milion Tréning Kft. a megadott elérhetőségeimre
+          elküldje az eredményt és — amennyiben releváns — tréningajánlatokat.
+          Adataimat harmadik félnek nem adják tovább.
+          <a href="https://milion.hu/adatkezelesi-tajekoztato" target="_blank">Adatvédelmi tájékoztató</a>
+        </label>
+      </div>
+      <div class="consent-row-light edu-opt">
+        <input type="checkbox" id="edu-cb"
+          ${leadEdu ? 'checked' : ''}
+          onchange="leadEdu=this.checked">
+        <label class="consent-text-light" for="edu-cb">
+          Kérek befektetési témájú edukációs e-maileket is (nem kötelező). Bármikor leiratkozhatok.
+        </label>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo('welcome')">← Vissza</button>
+        <button class="btn-next" id="btn-next-contact"
+          onclick="goTo(0)"
+          ${ready ? '' : 'disabled'}>
+          Tovább a kérdőívhez →
+        </button>
+      </div>
+      <p class="welcome-note">Az eredményed azonnal megjelenik – nem kell e-mailre várni.</p>
+    </div>`;
+}
+
+function renderRFA() {
+  setProgress(82);
+  const pct    = rfaPercent();
+  const disp   = Math.min(pct, 100);
+  const circ   = 2 * Math.PI * 30;
+  const offset = circ - (disp / 100) * circ;
+  const profile = getRFAProfile(pct);
+  return `
+    <div class="screen">
+      <h2 class="demo-title">Az RFA kalkulátor</h2>
+      <p class="demo-intro">
+        Add meg a havi számaidat. Becsülj reálisan –
+        a diagnózis csak annyit ér, amennyire őszinte vagy magaddal.
+      </p>
+
+      <div class="rfa-input-group">
+        <div class="rfa-section-title">
+          <div class="rfa-section-title-dot" style="background:#e74c3c"></div>
+          Havi életszínvonal
+        </div>
+        <div class="rfa-input-row">
+          <label class="rfa-input-label">Havi összkiadás * <span class="rfa-label-sub">(lakás, étel, szórakozás, utazás – minden rendszeres kiadásod)</span></label>
+          <div class="rfa-input-wrap">
+            <input type="number" min="0" step="10000" placeholder="Írd be..."
+              value="${rfaData.lifestyle || ''}"
+              oninput="updateRFAField('lifestyle', this.value)">
+            <span class="rfa-input-suffix">Ft / hó</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rfa-input-group">
+        <div class="rfa-section-title">
+          <div class="rfa-section-title-dot" style="background:var(--green)"></div>
+          Passzív &amp; félpasszív jövedelmek
+        </div>
+        <div class="rfa-input-row">
+          <label class="rfa-input-label">Ingatlanból <span class="rfa-label-sub">(bérbeadásból befolyó nettó összeg)</span></label>
+          <div class="rfa-input-wrap">
+            <input type="number" min="0" step="10000" placeholder="0"
+              value="${rfaData.realestate || ''}"
+              oninput="updateRFAField('realestate', this.value)">
+            <span class="rfa-input-suffix">Ft / hó</span>
+          </div>
+        </div>
+        <div class="rfa-input-row">
+          <label class="rfa-input-label">Befektetésekből <span class="rfa-label-sub">(kötvény, részvény, ETF, TBSZ – becsülheted: éves hozam ÷ 12)</span></label>
+          <div class="rfa-input-wrap">
+            <input type="number" min="0" step="10000" placeholder="0"
+              value="${rfaData.investments || ''}"
+              oninput="updateRFAField('investments', this.value)">
+            <span class="rfa-input-suffix">Ft / hó</span>
+          </div>
+        </div>
+        <div class="rfa-input-row">
+          <label class="rfa-input-label">Vállalkozásból <span class="rfa-label-sub">(csak az a rész, amely a te aktív jelenléted nélkül is beérkezik)</span></label>
+          <div class="rfa-input-wrap">
+            <input type="number" min="0" step="10000" placeholder="0"
+              value="${rfaData.business || ''}"
+              oninput="updateRFAField('business', this.value)">
+            <span class="rfa-input-suffix">Ft / hó</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rfa-live">
+        <div class="rfa-live-ring">
+          <svg viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="7"/>
+            <circle id="rfa-ring-fill"
+              cx="36" cy="36" r="30" fill="none"
+              stroke="${profile.color}" stroke-width="7"
+              stroke-dasharray="${circ.toFixed(1)}"
+              stroke-dashoffset="${offset.toFixed(1)}"
+              stroke-linecap="round"
+              transform="rotate(-90 36 36)"
+              style="transition: stroke-dashoffset 0.4s ease, stroke 0.4s ease"/>
+          </svg>
+        </div>
+        <div class="rfa-live-info">
+          <div class="rfa-live-label">Jelenlegi RFA</div>
+          <div class="rfa-live-pct" id="rfa-live-pct">${Math.round(pct)}%</div>
+          <div class="rfa-live-name" id="rfa-live-name">${profile.name}</div>
+          <div class="rfa-live-breakdown" id="rfa-live-breakdown">
+            ${rfaData.lifestyle ? fmtFt(rfaPassive()) + ' / ' + fmtFt(rfaData.lifestyle) + ' havonta' : 'Add meg az életszínvonaladat'}
+          </div>
+        </div>
+      </div>
+
+      <div class="rfa-input-group" style="margin-bottom:8px">
+        <div class="rfa-section-title">
+          <div class="rfa-section-title-dot" style="background:var(--sun)"></div>
+          Biztonsági háló
+        </div>
+        <label class="rfa-input-label" style="margin-bottom:8px;display:block">Hány havi tartalékod van?</label>
+        <div class="safety-options">
+          ${SAFETY_OPTIONS.map(o => `
+            <button class="safety-btn ${rfaData.safety === o.val ? 'selected' : ''}"
+              data-val="${o.val}"
+              onclick="setSafety('${o.val}')">
+              ${o.icon} ${o.label}
+            </button>`).join('')}
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo(TOTAL_Q - 1)">← Vissza</button>
+        <button class="btn-next" id="btn-next-rfa"
+          onclick="goTo('result')"
+          ${rfaData.lifestyle ? '' : 'disabled'}>
+          Eredmény megtekintése →
+        </button>
+      </div>
+    </div>`;
+}
+
+function renderQuestion(stepIdx) {
+  const { secIdx, qIdx, key } = ALL_QUESTIONS[stepIdx];
+  const sec        = SECTIONS[secIdx];
+  const q          = sec.qs[qIdx];
+  const sel        = answers[key];
+  const isFirst    = stepIdx === 0;
+  const isLast     = stepIdx === TOTAL_Q - 1;
+  const hasAnswer  = sel !== undefined;
+  const isFirstOfSection = qIdx === 0;
+
+  const secStart      = ALL_QUESTIONS.findIndex(qq => qq.secIdx === secIdx);
+  const posInSection  = stepIdx - secStart + 1;
+  const secTotal      = sec.qs.length;
+
+  const pct = Math.round(15 + ((stepIdx + 1) / TOTAL_Q) * 60);
+  setProgress(pct);
+
+  const sectionIntro = isFirstOfSection ? `
+    <div class="section-intro-card" style="border-color:${sec.color}33">
+      <div class="section-intro-icon">${sec.icon}</div>
+      <div class="section-intro-title">${sec.label}</div>
+      <p class="section-intro-body">${sec.intro}</p>
+    </div>` : '';
+
+  return `
+    <div class="screen">
+      ${sectionIntro}
+      <div class="q-section-badge" style="background:${sec.color}">${sec.shortLabel} · ${posInSection} / ${secTotal}</div>
+      <div class="q-counter">Kérdés ${stepIdx + 1} / ${TOTAL_Q}</div>
+      <div class="question-card ${hasAnswer ? 'answered' : ''}" data-key="${key}">
+        <p class="q-text">${q}</p>
+        <div class="scale-row">
+          ${[1,2,3,4,5,6,7,8,9,10].map(v => `
+            <button
+              class="scale-btn ${sel === v ? 'selected' : ''}"
+              data-val="${v}"
+              onclick="setAnswer('${key}', ${v})"
+              aria-label="${v}"
+            >${v}</button>`).join('')}
+        </div>
+        <div class="scale-labels">
+          <span>1 – Egyáltalán nem jellemző rám</span>
+          <span>10 – Teljes mértékben jellemző rám</span>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo(${isFirst ? "'contact'" : stepIdx - 1})">← Vissza</button>
+        <button
+          class="btn-next"
+          id="btn-next"
+          onclick="goTo(${isLast ? "'rfa'" : stepIdx + 1})"
+          ${hasAnswer ? '' : 'disabled'}
+        >${isLast ? 'Tovább az RFA kalkulátorhoz →' : 'Következő →'}</button>
+      </div>
+    </div>`;
+}
+
+function renderResult() {
+  setProgress(100);
+  if (!leadSubmitted) { leadSubmitted = true; submitData(); track('rfa_complete', { rfa: Math.round(rfaPercent()) }); if (leadEdu) track('edu_optin', { source: 'rfa' }); }
+
+  const rfaPct   = rfaPercent();
+  const rfaRound = Math.round(rfaPct);
+  const rfaDisp  = Math.min(rfaPct, 100);
+  const kScore   = sectionScore(0);
+  const eti      = sectionScore(1);
+  const profile  = getRFAProfile(rfaPct);
+  const safety   = SAFETY_INFO[rfaData.safety] || SAFETY_INFO[''];
+  const insight  = getInsight(rfaPct, eti);
+  const circ     = 2 * Math.PI * 50;
+  const offset   = circ - (rfaDisp / 100) * circ;
+
+  return `
+    <div class="screen">
+
+      <div class="result-top">
+        <div class="score-ring-wrap">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#e8e9ea" stroke-width="8"/>
+            <circle cx="60" cy="60" r="50" fill="none"
+              stroke="${profile.color}" stroke-width="8"
+              stroke-dasharray="${circ.toFixed(1)}"
+              stroke-dashoffset="${offset.toFixed(1)}"
+              stroke-linecap="round"
+              transform="rotate(-90 60 60)"
+              style="transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1) 0.2s"/>
+          </svg>
+          <div class="score-center">
+            <span class="score-pct">${rfaRound}%</span>
+            <span class="score-sub-label">RFA</span>
+          </div>
+        </div>
+        <div class="rfa-profile-icon">${profile.icon}</div>
+        <div class="rfa-profile-name">${profile.name}</div>
+        <div class="rfa-profile-badge" style="background:${profile.color}">
+          ${rfaRound >= 100 ? 'Anyagilag szabad' : rfaRound + '% Relatív Függetlenség'}
+        </div>
+        <p class="rfa-profile-desc">${profile.desc}</p>
+      </div>
+
+      <div class="rfa-breakdown">
+        <div class="rfa-breakdown-title">RFA lebontás</div>
+        <div class="rfa-bd-row">
+          <span>Havi életszínvonal</span>
+          <span class="rbd-val">${fmtFt(rfaData.lifestyle)}</span>
+        </div>
+        <div class="rfa-bd-row">
+          <span>Ingatlanból</span>
+          <span class="rbd-val">${fmtFt(rfaData.realestate)}</span>
+        </div>
+        <div class="rfa-bd-row">
+          <span>Befektetésekből</span>
+          <span class="rbd-val">${fmtFt(rfaData.investments)}</span>
+        </div>
+        <div class="rfa-bd-row">
+          <span>Vállalkozásból</span>
+          <span class="rbd-val">${fmtFt(rfaData.business)}</span>
+        </div>
+        <div class="rfa-bd-row total">
+          <span>Passzív jövedelem összesen</span>
+          <span class="rbd-val">${fmtFt(rfaPassive())}</span>
+        </div>
+      </div>
+
+      ${rfaData.safety ? `
+      <div class="safety-result-row" style="border-color:${safety.color}44;background:${safety.color}0e">
+        <div class="sr-icon">🛡️</div>
+        <div>
+          <div class="sr-label" style="color:${safety.color}">Biztonsági háló</div>
+          <div class="sr-val">${safety.label}</div>
+          ${safety.note ? `<div class="sr-note">${safety.note}</div>` : ''}
+        </div>
+      </div>` : ''}
+
+      <div class="metric-cards">
+        ${SECTIONS.map((sec, si) => {
+          const s = sectionScore(si);
+          return `
+            <div class="metric-card">
+              <div class="mc-top">
+                <div class="mc-name">
+                  <div class="mc-dot" style="background:${sec.color}"></div>
+                  ${sec.label}
+                </div>
+                <span class="mc-score-val">${s}%</span>
+              </div>
+              <div class="mc-bar-track">
+                <div class="mc-bar-fill" style="background:${sec.color}" data-width="${s}"></div>
+              </div>
+              <div class="mc-level" style="color:${sec.color}">${levelLabel(s)}</div>
+            </div>`;
+        }).join('')}
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-head">💡 Fő felismerés</div>
+        <div class="insight-body">${insight}</div>
+      </div>
+
+      <div class="lead-card">
+        <h3>Személyre szabott <em>következő lépés</em></h3>
+        <p>
+          Szakértőink megmutatják, hogyan növelheted az RFA-dat a te konkrét
+          számaid és helyzetedből kiindulva. Ingyenes, 30 perces konzultáció –
+          kötelezettség nélkül.
+        </p>
+
+        <div class="rfa-next">
+          <a class="btn" href="#kapcsolat" onclick="pickTopic('Személyes konzultáció')">Ingyenes konzultációt kérek</a>
+          <a class="btn btn-light" href="#trening" onclick="track('cta_click', { topic: 'Invesztor Kártya Tréning', from: 'rfa_result' })">Megnézem az Invesztor tréninget</a>
+        </div>
+        <p class="privacy-note">Adataid már megadtad – köszönjük! Hamarosan felvesszük veled a kapcsolatot.</p>
+      </div>
+
+      <button class="btn-restart" onclick="restart()">↺ Diagnózis újrakezdése</button>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════
+   RENDER ROUTER
+═══════════════════════════════════════════ */
+function render() {
+  const c = document.getElementById('screen');
+  if      (step === 'welcome') c.innerHTML = renderWelcome();
+  else if (step === 'contact') c.innerHTML = renderContact();
+  else if (step === 'rfa')     c.innerHTML = renderRFA();
+  else if (step === 'result') {
+    c.innerHTML = renderResult();
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.mc-bar-fill').forEach(el => {
+        el.style.width = el.dataset.width + '%';
+      });
+    });
+  }
+  else c.innerHTML = renderQuestion(step);
+}
+
+function restart() {
+  answers      = {};
+  rfaData      = { lifestyle: 0, realestate: 0, investments: 0, business: 0, safety: '' };
+  leadSubmitted = false;
+  leadLastName = ''; leadFirstName = ''; leadEmail = ''; leadPhone = ''; leadConsent = false; leadEdu = false; rfaStarted = false;
+  goTo('welcome');
+}
+
+render();
+
+function pickTopic(t) {
+  const sel = document.getElementById('f-topic');
+  if (sel) for (let i = 0; i < sel.options.length; i++) if (sel.options[i].text === t) sel.selectedIndex = i;
+  track('cta_click', { topic: t, from: 'rfa_result' });
+}
+
+</script>
+
+<script>
+(function () {
+  // Gombok: előre kiválasztják a témát az űrlapon, és mérik a szándékot
+  document.querySelectorAll('[data-topic]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sel = document.getElementById('f-topic'), t = b.getAttribute('data-topic');
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === t) sel.selectedIndex = i;
+      track('cta_click', { topic: t });
+    });
+  });
+
+  // TODO: GHL webhook URL a jelentkezési űrlaphoz (külön workflow, mint az RFA-teszté)
+  var WEBHOOK_URL = '';
+  var form = document.getElementById('leadForm'), card = document.getElementById('formCard');
+  var EVENT_BY_TOPIC = {
+    'Invesztor Kártya Tréning': 'training_signup',
+    'Személyes konzultáció': 'consult_request',
+    'Money Map mentorálás': 'mentoring_request'
+  };
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var phone = document.getElementById('f-phone');
+    if (phone.value.replace(/\D/g, '').length < 9) { phone.setCustomValidity('Kérjük, adj meg egy érvényes telefonszámot.'); form.reportValidity(); phone.setCustomValidity(''); return; }
+
+    var last = document.getElementById('f-last').value.trim(), first = document.getElementById('f-first').value.trim();
+    var topic = document.getElementById('f-topic').value;
+    var interests = Array.prototype.map.call(form.querySelectorAll('input[name=interest]:checked'), function (c) { return c.value; });
+    var edu = document.getElementById('f-edu').checked;
+    var data = {
+      first_name: first,
+      last_name: last,
+      name: (last + ' ' + first).trim(),
+      phone: phone.value.trim(),
+      email: document.getElementById('f-email').value.trim(),
+      tema: topic,
+      erdeklodes: interests.join(', '),
+      erdeklodes_ertekpapir: interests.indexOf('Értékpapír') > -1 ? 'Igen' : 'Nem',
+      erdeklodes_ingatlan: interests.indexOf('Ingatlan') > -1 ? 'Igen' : 'Nem',
+      erdeklodes_vallalkozas: interests.indexOf('Vállalkozás') > -1 ? 'Igen' : 'Nem',
+      edukacios_emailek: edu ? 'Igen' : 'Nem',
+      agent: (typeof leadAgent !== 'undefined' ? leadAgent : ''),
+      hozzajarulas: 'Igen – kapcsolatfelvétel',
+      forras: 'befektetes.milion.hu – jelentkezési űrlap',
+      oldal: location.href.split('#')[0],
+      utm_source: UTM.utm_source, utm_medium: UTM.utm_medium, utm_campaign: UTM.utm_campaign, utm_content: UTM.utm_content,
+      kitoltve: new Date().toISOString()
+    };
+
+    function done() {
+      track('lead_submit', { topic: topic });
+      if (EVENT_BY_TOPIC[topic]) track(EVENT_BY_TOPIC[topic], { topic: topic });
+      if (edu) track('edu_optin', { source: 'form' });
+      card.classList.add('done');
+    }
+    if (!WEBHOOK_URL) { console.warn('befektetes: nincs beállítva WEBHOOK_URL – az adatok nem lettek elküldve.', data); done(); return; }
+
+    var btn = document.getElementById('submitBtn'), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Küldés...';
+    fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
+      .catch(function () { btn.disabled = false; btn.textContent = label; alert('Hiba történt a küldés során. Kérjük, próbáld újra, vagy írj: info@milion.hu'); });
+  });
+})();
+</script>
+</body>
+</html>
